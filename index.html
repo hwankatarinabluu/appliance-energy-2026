@@ -1,45 +1,297 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="가전 1등급과 3등급의 실제 연간 소비전력량 및 가격으로 10년 전기요금 차이와 구매가 회수 기간을 비교합니다."><title>가전 1등급 vs 3등급 10년 전기세 회수 계산기 | Picknote Lab</title>
-<meta property="og:type" content="website"><meta property="og:title" content="가전 1등급 vs 3등급 10년 전기세 회수 계산기"><meta property="og:description" content="비싼 1등급 가전을 사면 몇 년 만에 가격 차이를 회수할까? 10년 총비용과 순절감액을 바로 계산하세요."><meta property="og:url" content="https://hwankatarinabluu.github.io/appliance-energy-2026/"><link rel="canonical" href="https://hwankatarinabluu.github.io/appliance-energy-2026/">
-<style>
-:root{font-family:"Pretendard",system-ui,-apple-system,sans-serif;color:#172432;background:#f2f5f8;line-height:1.6}*{box-sizing:border-box}body{margin:0}main{max-width:900px;margin:auto;padding:28px 18px 56px}nav.top{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}nav.top a{text-decoration:none;font-size:13px;font-weight:700;color:#4b5563;background:#fff;border:1px solid #dce4e9;border-radius:999px;padding:6px 12px}nav.top a.active{color:#006b54;border-color:#006b54;background:#eef7f4}header{margin:10px 0 24px}.brand{font-weight:800;color:#006b54;font-size:14px;letter-spacing:.04em}h1{font-size:clamp(26px,5vw,40px);line-height:1.22;margin:10px 0}h2{font-size:20px;margin:0 0 12px}p{margin:8px 0}.muted,small{color:#526471}.panel{background:white;border:1px solid #dce4e9;border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 4px 20px #243a4610}.grid,.stats,.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}fieldset{border:1px solid #dce4e9;border-radius:12px;margin:0;padding:15px;min-width:0}legend{font-weight:750;padding:0 6px}label{display:block;font-size:14px;font-weight:650;margin:10px 0 5px}input{width:100%;font:inherit;padding:12px;border:1px solid #9baeb9;border-radius:9px;background:white;color:inherit;min-width:0}input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #006b54;outline-offset:3px}.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}button{font:inherit;font-weight:750;border-radius:10px;padding:12px 16px;cursor:pointer;background:#006b54;color:white;border:1px solid #006b54}button.alt{background:white;color:#006b54}.stat{background:#eef7f4;border-radius:12px;padding:14px}.stat strong{display:block;font-size:clamp(18px,3.5vw,26px);overflow-wrap:anywhere;color:#005f4b}.stat span{font-size:13px;color:#37594f}.bar{height:14px;background:#d6e0e5;border-radius:9px;overflow:hidden;margin:5px 0 12px}.bar i{height:100%;display:block;background:#007c63;transition:width .2s}.bar.secondary i{background:#658397}.error{color:#a52828;font-weight:650}.pill{display:inline-block;border-radius:99px;background:#eef7f4;color:#005f4b;padding:4px 12px;font-size:13px;font-weight:750}.gcard{display:block;text-decoration:none;color:inherit;border:1px solid #dce4e9;border-radius:12px;padding:14px;background:#fafcfd}.gcard:hover{border-color:#006b54}.gcard h3{margin:0 0 4px;font-size:15px;font-weight:800}.gcard p{margin:0;font-size:13px;color:#526471}a{color:#005f4b}footer{font-size:12.5px;color:#526471}@media(max-width:640px){.grid,.stats,.guide-grid{grid-template-columns:1fr}.panel{padding:16px}main{padding:20px 12px 40px}}
-</style></head>
-<body><main>
-<nav class="top" aria-label="도구 이동">
-  <a href="https://hwankatarinabluu.github.io/">전체 허브</a>
-  <a href="https://hwankatarinabluu.github.io/appliance-energy-2026/" class="active">1등급 vs 3등급 계산기</a>
-  <a href="https://hwankatarinabluu.github.io/winter-heating-2026/">겨울 난방비 계산기</a>
-  <a href="https://hwankatarinabluu.github.io/yearend-tax-2026/">2026 연말정산 계산기</a>
-</nav>
-<header><div class="brand">PICKNOTE LAB · 무료 도구 03</div><h1>가전 1등급 vs 3등급<br>10년 전기세 회수 계산기</h1><p class="muted">비싼 1등급 제품을 사면 몇 년 만에 가격 차이를 회수할까요? 실제 제품의 가격과 연간 소비전력량으로 비교하세요.</p><span class="pill">예시 값으로 시작 · 직접 수정 가능</span></header>
-<form id="calc" class="panel"><h2>1. 비교할 제품 정보</h2><p class="muted">같은 품목·비슷한 용량의 제품을 비교하세요. 등급만으로 소비전력량을 추정하지 않습니다.</p><div class="grid"><fieldset><legend>1등급 후보</legend><label for="p1">구매가 (원)</label><input id="p1" type="number" min="0" step="any" value="1200000" required inputmode="decimal"><label for="e1">연간 소비전력량 (kWh/년)</label><input id="e1" type="number" min="0" step="any" value="200" required inputmode="decimal"></fieldset><fieldset><legend>3등급 후보</legend><label for="p3">구매가 (원)</label><input id="p3" type="number" min="0" step="any" value="1000000" required inputmode="decimal"><label for="e3">연간 소비전력량 (kWh/년)</label><input id="e3" type="number" min="0" step="any" value="350" required inputmode="decimal"></fieldset></div><label for="rate">전기 단가 (원/kWh)</label><input id="rate" type="number" min="0" step="any" value="200" required inputmode="decimal"><small>200원은 예시 단가입니다. 가정의 누진 구간·계절·세금 등을 반영한 예상 추가 사용량의 단가로 수정하세요. 월간 kWh만 있으면 12를 곱해 입력하고, 1회 소비전력량은 연간 사용 횟수를 곱하세요.</small><div class="toolbar"><button type="submit">10년 비용 계산</button><button type="button" class="alt" id="reset">예시 값으로 초기화</button></div></form>
-<section class="panel" id="result" aria-live="polite"><h2>2. 계산 결과</h2><p id="summary"></p><div class="stats"><div class="stat"><span>연간 전기세 절감액 (1등급 기준)</span><strong id="saving">—</strong></div><div class="stat"><span>구매가 차이 (1등급−3등급)</span><strong id="premium">—</strong></div><div class="stat"><span>추가 구매가 회수 기간</span><strong id="payback">—</strong></div><div class="stat"><span>10년 순절감액 (1등급 기준)</span><strong id="net">—</strong></div></div><h3>10년 총비용 비교</h3><p>1등급 <strong id="total1">—</strong></p><div class="bar"><i id="bar1"></i></div><p>3등급 <strong id="total3">—</strong></p><div class="bar secondary"><i id="bar3"></i></div><p id="error" class="error" role="alert"></p></section>
-<section class="panel"><h2>인기 1등급·대형가전 실전 비교표</h2><div class="guide-grid">
-  <a class="gcard" href="https://blog.naver.com/endy619/224507258331" target="_blank" rel="noopener"><h3>삼성 비스포크 김치냉장고 1등급 2종 비교</h3><p>4도어 490L vs 키친핏 3도어 313L 실측 비교</p></a>
-  <a class="gcard" href="https://blog.naver.com/endy619/224507769565" target="_blank" rel="noopener"><h3>LG 트롬 워시타워 대용량 vs 컴팩트 비교</h3><p>세탁·건조 용량과 설치 공간 1분 선택 가이드</p></a>
-  <a class="gcard" href="https://blog.naver.com/endy619/224506974425" target="_blank" rel="noopener"><h3>삼성 비스포크 AI 콤보 1등급 26년형 비교</h3><p>세탁 25kg + 건조 18kg 일체형 실전 정리</p></a>
-  <a class="gcard" href="https://blog.naver.com/endy619/224507770184" target="_blank" rel="noopener"><h3>LG 65인치 4K TV 비교 (OLED C5 vs QNED)</h3><p>거실 조명·명암비·설치비 기준 선택법</p></a>
-</div></section>
-<section class="panel"><h2>계산 방법과 주의사항</h2><ul><li>연간 전기요금: 연간 kWh × 입력 단가.</li><li>연간 절감액: (3등급 kWh − 1등급 kWh) × 입력 단가.</li><li>가격 차이 회수 기간: 1등급 추가 구매가 ÷ 양의 연간 절감액.</li><li>10년 순절감액: 10 × 연간 절감액 − 추가 구매가.</li></ul><p>예시 수치는 실제 제품 가격이나 소비전력이 아닙니다. 전기 사용량, 전력단가, 누진요금, 제품의 시험조건, 실제 수명 및 수리비에 따라 결과는 달라집니다. 전기 단가가 일정하다는 단순 비교이며 보조금·물가·할인율·수리비는 포함하지 않습니다.</p><p>실제 제품의 효율 등급·소비전력량 확인: <a href="https://eep.energy.or.kr/certification/certi_intro.aspx" target="_blank" rel="noopener noreferrer">한국에너지공단 효율관리제도</a></p></section>
-<footer>Picknote Lab · 2026년 12월 · 무료 계산 도구. 입력값은 브라우저 내에서만 계산합니다. 연결된 블로그 글에는 네이버 쇼핑 커넥트 제휴 링크가 포함될 수 있습니다.</footer></main>
-<script>
-"use strict";
-const form=document.getElementById("calc"), get=id=>document.getElementById(id), won=n=>Math.round(n).toLocaleString("ko-KR")+"원";
-function calculate(p1,p3,e1,e3,rate){
- const premium=p1-p3,saving=(e3-e1)*rate,net=10*saving-premium,t1=p1+10*e1*rate,t3=p3+10*e3*rate;
- let payback,summary;
- if(premium<=0&&saving>=0){payback="즉시 (추가금 없음)";summary="1등급 후보가 구매가와 전기요금 합계에서 불리하지 않습니다.";}
- else if(premium>0&&saving>0){const years=premium/saving;payback=years.toLocaleString("ko-KR",{maximumFractionDigits:2})+"년";summary=years<=10?"입력 조건에서는 10년 이내에 추가 구매가를 회수합니다.":"입력 조건에서는 10년 이내에 추가 구매가를 회수하지 못합니다.";}
- else if(premium>0){payback="회수 불가";summary="연간 전기요금 절감액이 없거나 음수이므로 추가 구매가를 회수하지 못합니다.";}
- else{payback="추가금 없음";summary=premium<0?"1등급 후보의 초기 구매가는 낮지만 연간 전기요금은 더 높습니다. 10년 총비용을 비교하세요.":"구매가는 같고 1등급 후보의 연간 전기요금이 더 높습니다.";}
- return {premium,saving,net,t1,t3,payback,summary};
-}
-function render(){
- const ids=["p1","p3","e1","e3","rate"], values=ids.map(id=>get(id).valueAsNumber);
- if(values.some(n=>!Number.isFinite(n)||n<0)||!form.checkValidity()){get("error").textContent="모든 항목에 0 이상의 유효한 숫자를 입력하세요.";return;}
- const [p1,p3,e1,e3,rate]=values,r=calculate(p1,p3,e1,e3,rate);
- if([r.premium,r.saving,r.net,r.t1,r.t3].some(n=>!Number.isFinite(n))){get("error").textContent="입력 범위가 너무 큽니다. 현실적인 숫자로 다시 입력하세요.";return;}
- get("error").textContent="";get("summary").textContent=r.summary;get("saving").textContent=won(r.saving);get("premium").textContent=won(r.premium);get("net").textContent=won(r.net);get("payback").textContent=r.payback;get("total1").textContent=won(r.t1);get("total3").textContent=won(r.t3);const max=Math.max(r.t1,r.t3,1);get("bar1").style.width=(100*r.t1/max)+"%";get("bar3").style.width=(100*r.t3/max)+"%";
-}
-form.addEventListener("submit",e=>{e.preventDefault();render()});form.addEventListener("input",render);get("reset").addEventListener("click",()=>{form.reset();render()});render();
-</script></body></html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>가전 1등급 vs 3등급 10년 전기세 회수 계산기 | Picknote Lab</title>
+  <meta name="description" content="가전 1등급과 3등급의 실제 연간 소비전력량 및 가격으로 10년 전기요금 차이와 구매가 회수 기간을 비교합니다." />
+  <link rel="canonical" href="https://hwankatarinabluu.github.io/appliance-energy-2026/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="Picknote Lab 무료 계산기" />
+  <meta property="og:title" content="가전 1등급 vs 3등급 10년 전기세 회수 계산기" />
+  <meta property="og:description" content="비싼 1등급 가전을 사면 몇 년 만에 가격 차이를 회수할까? 10년 총비용과 순절감액을 바로 계산하세요." />
+  <meta property="og:url" content="https://hwankatarinabluu.github.io/appliance-energy-2026/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="가전 1등급 vs 3등급 10년 전기세 회수 계산기" />
+  <meta name="twitter:description" content="냉장고·김치냉장고·세탁기 1등급 vs 3등급 10년 총비용과 회수 기간을 10초 만에 계산합니다." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "가전 1등급 vs 3등급 10년 전기세 회수 계산기",
+        "url": "https://hwankatarinabluu.github.io/appliance-energy-2026/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "inLanguage": "ko-KR",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+        "description": "1등급과 3등급 가전제품의 구매가와 연간 소비전력량(kWh)을 비교해 10년 전기요금 차이와 추가 구매가 회수 기간을 계산합니다."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "1등급 가전이 항상 3등급보다 10년 총비용이 저렴한가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "냉장고·김치냉장고처럼 365일 켜두는 상시 가전은 연간 소비전력량 차이가 커서 1등급이 유리한 경우가 많지만, 구매가 차이가 너무 크거나 사용 빈도가 낮은 가전은 10년 내 회수가 어려울 수 있으므로 실제 kWh로 비교해야 합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "연간 소비전력량(kWh/년)은 어디에서 확인하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "제품 상세페이지의 에너지소비효율등급 라벨이나 한국에너지공단 효율관리제도 사이트에서 모델명으로 연간 소비전력량(또는 월간 소비전력량 × 12)을 확인할 수 있습니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root{font-family:"Pretendard",system-ui,-apple-system,sans-serif;color:#172432;background:#f2f5f8;line-height:1.6}
+    *{box-sizing:border-box}
+    body{margin:0;word-break:keep-all}
+    main{max-width:900px;margin:auto;padding:28px 16px 56px}
+    nav.top{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+    nav.top a{text-decoration:none;font-size:13px;font-weight:700;color:#4b5563;background:#fff;border:1px solid #dce4e9;border-radius:999px;padding:6px 12px}
+    nav.top a.active{color:#006b54;border-color:#006b54;background:#eef7f4}
+    header{margin:10px 0 24px}
+    .brand{font-weight:800;color:#006b54;font-size:14px;letter-spacing:.04em}
+    h1{font-size:clamp(24px,5vw,38px);line-height:1.24;margin:10px 0}
+    h2{font-size:19px;margin:0 0 12px}
+    p{margin:8px 0}
+    .muted,small{color:#526471}
+    .panel{background:white;border:1px solid #dce4e9;border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 4px 20px #243a4610}
+    .grid,.stats,.guide-grid,.cross-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    fieldset{border:1px solid #dce4e9;border-radius:12px;margin:0;padding:15px;min-width:0}
+    legend{font-weight:750;padding:0 6px}
+    label{display:block;font-size:14px;font-weight:650;margin:10px 0 5px}
+    input{width:100%;font:inherit;padding:12px;border:1px solid #9baeb9;border-radius:9px;background:white;color:inherit;min-width:0}
+    input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #006b54;outline-offset:3px}
+    .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    button{font:inherit;font-weight:750;border-radius:10px;padding:12px 16px;cursor:pointer;background:#006b54;color:white;border:1px solid #006b54}
+    button.alt{background:white;color:#006b54}
+    .btn-share{width:100%;margin-top:14px;background:#172432;border-color:#172432;color:#fff;font-size:14px}
+    .btn-share:hover{background:#243647}
+    .stat{background:#eef7f4;border-radius:12px;padding:14px;min-width:0}
+    .stat strong{display:block;font-size:clamp(18px,3.5vw,26px);overflow-wrap:anywhere;color:#005f4b}
+    .stat span{font-size:13px;color:#37594f}
+    .bar{height:14px;background:#d6e0e5;border-radius:9px;overflow:hidden;margin:5px 0 12px}
+    .bar i{height:100%;display:block;background:#007c63;transition:width .2s}
+    .bar.secondary i{background:#658397}
+    .error{color:#a52828;font-weight:650}
+    .pill{display:inline-block;border-radius:99px;background:#eef7f4;color:#005f4b;padding:4px 12px;font-size:13px;font-weight:750}
+    .gtag{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#eef7f4;color:#005f4b;margin-bottom:6px}
+    .gcard{display:block;text-decoration:none;color:inherit;border:1px solid #dce4e9;border-radius:12px;padding:14px;background:#fafcfd}
+    .gcard:hover{border-color:#006b54}
+    .gcard h3{margin:0 0 4px;font-size:15px;font-weight:800;line-height:1.38}
+    .gcard p{margin:0;font-size:13px;color:#526471}
+    .ftc-note{margin-top:12px;font-size:12px;color:#526471;background:#f7fafb;border:1px solid #dce4e9;border-radius:10px;padding:10px 12px}
+    .cross-link{display:flex;justify-content:space-between;align-items:center;gap:8px;text-decoration:none;color:#172432;background:#f7fafb;border:1px solid #dce4e9;border-radius:10px;padding:11px 13px;font-size:13px;font-weight:700}
+    .cross-link:hover{border-color:#006b54;background:#eef7f4;color:#005f4b}
+    a{color:#005f4b}
+    footer{font-size:12.5px;color:#526471;line-height:1.65}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#172432;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;display:none;z-index:99;max-width:calc(100vw - 32px);text-align:center}
+    @media(max-width:640px){.grid,.stats,.guide-grid,.cross-grid{grid-template-columns:1fr}.panel{padding:16px}main{padding:20px 12px 44px}}
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="top" aria-label="도구 이동">
+      <a href="https://hwankatarinabluu.github.io/">전체 허브</a>
+      <a href="https://hwankatarinabluu.github.io/appliance-energy-2026/" class="active">1등급 vs 3등급 계산기</a>
+      <a href="https://hwankatarinabluu.github.io/winter-heating-2026/">겨울 난방비 계산기</a>
+      <a href="https://hwankatarinabluu.github.io/yearend-tax-2026/">2026 연말정산 계산기</a>
+    </nav>
+
+    <header>
+      <div class="brand">PICKNOTE LAB · 무료 도구 03</div>
+      <h1>가전 1등급 vs 3등급<br />10년 전기세 회수 계산기</h1>
+      <p class="muted">비싼 1등급 제품을 사면 몇 년 만에 가격 차이를 회수할까요? 실제 제품의 가격과 연간 소비전력량으로 비교하세요.</p>
+      <span class="pill">예시 값으로 시작 · 직접 수정 가능</span>
+    </header>
+
+    <form id="calc" class="panel">
+      <h2>1. 비교할 제품 정보</h2>
+      <p class="muted">같은 품목·비슷한 용량의 제품을 비교하세요. 등급만으로 소비전력량을 추정하지 않습니다.</p>
+      <div class="grid">
+        <fieldset>
+          <legend>1등급 후보</legend>
+          <label for="p1">구매가 (원)</label>
+          <input id="p1" type="number" min="0" step="any" value="1200000" required inputmode="decimal" />
+          <label for="e1">연간 소비전력량 (kWh/년)</label>
+          <input id="e1" type="number" min="0" step="any" value="200" required inputmode="decimal" />
+        </fieldset>
+        <fieldset>
+          <legend>3등급 후보</legend>
+          <label for="p3">구매가 (원)</label>
+          <input id="p3" type="number" min="0" step="any" value="1000000" required inputmode="decimal" />
+          <label for="e3">연간 소비전력량 (kWh/년)</label>
+          <input id="e3" type="number" min="0" step="any" value="350" required inputmode="decimal" />
+        </fieldset>
+      </div>
+      <label for="rate">전기 단가 (원/kWh)</label>
+      <input id="rate" type="number" min="0" step="any" value="200" required inputmode="decimal" />
+      <small>200원은 예시 단가입니다. 가정의 누진 구간·계절·세금 등을 반영한 예상 추가 사용량의 단가로 수정하세요. 월간 kWh만 있으면 12를 곱해 입력하고, 1회 소비전력량은 연간 사용 횟수를 곱하세요.</small>
+      <div class="toolbar">
+        <button type="submit">10년 비용 계산</button>
+        <button type="button" class="alt" id="reset">예시 값으로 초기화</button>
+      </div>
+    </form>
+
+    <section class="panel" id="result" aria-live="polite">
+      <h2>2. 계산 결과</h2>
+      <p id="summary"></p>
+      <div class="stats">
+        <div class="stat"><span>연간 전기세 절감액 (1등급 기준)</span><strong id="saving">—</strong></div>
+        <div class="stat"><span>구매가 차이 (1등급−3등급)</span><strong id="premium">—</strong></div>
+        <div class="stat"><span>추가 구매가 회수 기간</span><strong id="payback">—</strong></div>
+        <div class="stat"><span>10년 순절감액 (1등급 기준)</span><strong id="net">—</strong></div>
+      </div>
+      <h3>10년 총비용 비교</h3>
+      <p>1등급 <strong id="total1">—</strong></p>
+      <div class="bar"><i id="bar1"></i></div>
+      <p>3등급 <strong id="total3">—</strong></p>
+      <div class="bar secondary"><i id="bar3"></i></div>
+      <p id="error" class="error" role="alert"></p>
+      <button type="button" class="btn-share" id="shareBtn">계산 결과 복사해서 공유하기</button>
+    </section>
+
+    <section class="panel" aria-label="실측 비교표 추천 (최신 공식몰 할인)">
+      <h2>실측 비교표 추천 (최신 공식몰 할인)</h2>
+      <div class="guide-grid">
+        <a class="gcard" href="https://blog.naver.com/endy619/224509903695" target="_blank" rel="noopener">
+          <span class="gtag">1등급 냉장고 · 8~27%↓</span>
+          <h3>삼성 비스포크 AI 4도어 냉장고 vs 양문형 852L 비교</h3>
+          <p>푸드쇼케이스 1등급(259만) vs 가성비 2도어(126.9만) 전기세·수납 비교</p>
+        </a>
+        <a class="gcard" href="https://blog.naver.com/endy619/224507258331" target="_blank" rel="noopener">
+          <span class="gtag">1등급 김치냉장고</span>
+          <h3>삼성 비스포크 AI 김치냉장고 1등급 2종 비교</h3>
+          <p>4도어 490L(214만) vs 키친핏 3도어 313L(159.2만) 실측 비교</p>
+        </a>
+        <a class="gcard" href="https://blog.naver.com/endy619/224507769565" target="_blank" rel="noopener">
+          <span class="gtag">세탁·건조 25%↓</span>
+          <h3>LG 트롬 오브제컬렉션 워시타워 2종 비교</h3>
+          <p>대용량 W20WD(250만) vs 컴팩트 W1310WAN 설치 공간·건조 비교</p>
+        </a>
+        <a class="gcard" href="https://blog.naver.com/endy619/224509865713" target="_blank" rel="noopener">
+          <span class="gtag">주방가전 13%↓</span>
+          <h3>삼성 비스포크 14인용 열풍 AI 식기세척기 비교</h3>
+          <p>14인용 빌트인 히든(137.9만) vs 6인용 카운터탑(60.9만) 실사용 정리</p>
+        </a>
+        <a class="gcard" href="https://blog.naver.com/endy619/224506974425" target="_blank" rel="noopener">
+          <span class="gtag">올인원 세탁건조기</span>
+          <h3>삼성 비스포크 AI 콤보 1등급 25kg·18kg 비교</h3>
+          <p>WD80H25BHY vs BHB 장단점·전기세·워시타워 차이 총정리</p>
+        </a>
+        <a class="gcard" href="https://blog.naver.com/endy619/224507770184" target="_blank" rel="noopener">
+          <span class="gtag">65인치 TV · 최대 37%↓</span>
+          <h3>LG 65인치 4K TV 비교 (OLED C5 vs QNED)</h3>
+          <p>거실 조명·명암비·설치비 기준 올레드 vs QNED 1분 선택 가이드</p>
+        </a>
+      </div>
+      <div class="ftc-note">
+        ※ 연결된 블로그 글 내 제휴 링크는 <strong>네이버 쇼핑 커넥트</strong> 활동의 일환으로, 판매 발생 시 일정액의 수수료를 제공받을 수 있습니다.
+      </div>
+    </section>
+
+    <section class="panel" aria-label="다른 무료 계산기 4종 바로가기">
+      <h2>다른 무료 계산기 4종 바로가기</h2>
+      <div class="cross-grid">
+        <a class="cross-link" href="https://hwankatarinabluu.github.io/yearend-tax-2026/"><span>2026 연말정산 카드·연금저축 계산기</span><span>→</span></a>
+        <a class="cross-link" href="https://hwankatarinabluu.github.io/winter-heating-2026/"><span>겨울 난방비·전기히터 누진세 계산기</span><span>→</span></a>
+        <a class="cross-link" href="https://hwankatarinabluu.github.io/bulk-unit-price-2026/"><span>생활용품 묶음 실결제 단가 계산기</span><span>→</span></a>
+        <a class="cross-link" href="https://hwankatarinabluu.github.io/vacuum-tco-2026/"><span>청소기 5년 총유지비(TCO) 계산기</span><span>→</span></a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>계산 방법과 주의사항</h2>
+      <ul>
+        <li>연간 전기요금: 연간 kWh × 입력 단가.</li>
+        <li>연간 절감액: (3등급 kWh − 1등급 kWh) × 입력 단가.</li>
+        <li>가격 차이 회수 기간: 1등급 추가 구매가 ÷ 양의 연간 절감액.</li>
+        <li>10년 순절감액: 10 × 연간 절감액 − 추가 구매가.</li>
+      </ul>
+      <p>예시 수치는 실제 제품 가격이나 소비전력이 아닙니다. 전기 사용량, 전력단가, 누진요금, 제품의 시험조건, 실제 수명 및 수리비에 따라 결과는 달라집니다. 전기 단가가 일정하다는 단순 비교이며 보조금·물가·할인율·수리비는 포함하지 않습니다.</p>
+      <p>실제 제품의 효율 등급·소비전력량 확인: <a href="https://eep.energy.or.kr/certification/certi_intro.aspx" target="_blank" rel="noopener noreferrer">한국에너지공단 효율관리제도</a></p>
+    </section>
+
+    <footer>
+      Picknote Lab · 2026년 12월 · 무료 계산 도구. 입력값은 브라우저 내에서만 계산합니다. 연결된 블로그 글에는 네이버 쇼핑 커넥트 제휴 링크가 포함될 수 있습니다. · <a href="https://hwankatarinabluu.github.io/">전체 무료 계산기 허브</a>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">복사 완료! 카톡·스레드에 붙여넣기 하세요</div>
+
+  <script>
+    "use strict";
+    const form=document.getElementById("calc"), get=id=>document.getElementById(id), won=n=>Math.round(n).toLocaleString("ko-KR")+"원";
+    let lastShareText="";
+    function calculate(p1,p3,e1,e3,rate){
+      const premium=p1-p3,saving=(e3-e1)*rate,net=10*saving-premium,t1=p1+10*e1*rate,t3=p3+10*e3*rate;
+      let payback,summary;
+      if(premium<=0&&saving>=0){payback="즉시 (추가금 없음)";summary="1등급 후보가 구매가와 전기요금 합계에서 불리하지 않습니다.";}
+      else if(premium>0&&saving>0){const years=premium/saving;payback=years.toLocaleString("ko-KR",{maximumFractionDigits:2})+"년";summary=years<=10?"입력 조건에서는 10년 이내에 추가 구매가를 회수합니다.":"입력 조건에서는 10년 이내에 추가 구매가를 회수하지 못합니다.";}
+      else if(premium>0){payback="회수 불가";summary="연간 전기요금 절감액이 없거나 음수이므로 추가 구매가를 회수하지 못합니다.";}
+      else{payback="추가금 없음";summary=premium<0?"1등급 후보의 초기 구매가는 낮지만 연간 전기요금은 더 높습니다. 10년 총비용을 비교하세요.":"구매가는 같고 1등급 후보의 연간 전기요금이 더 높습니다.";}
+      return {premium,saving,net,t1,t3,payback,summary};
+    }
+    function render(){
+      const ids=["p1","p3","e1","e3","rate"], values=ids.map(id=>get(id).valueAsNumber);
+      if(values.some(n=>!Number.isFinite(n)||n<0)||!form.checkValidity()){get("error").textContent="모든 항목에 0 이상의 유효한 숫자를 입력하세요.";return;}
+      const [p1,p3,e1,e3,rate]=values,r=calculate(p1,p3,e1,e3,rate);
+      if([r.premium,r.saving,r.net,r.t1,r.t3].some(n=>!Number.isFinite(n))){get("error").textContent="입력 범위가 너무 큽니다. 현실적인 숫자로 다시 입력하세요.";return;}
+      get("error").textContent="";
+      get("summary").textContent=r.summary;
+      get("saving").textContent=won(r.saving);
+      get("premium").textContent=won(r.premium);
+      get("net").textContent=won(r.net);
+      get("payback").textContent=r.payback;
+      get("total1").textContent=won(r.t1);
+      get("total3").textContent=won(r.t3);
+      const max=Math.max(r.t1,r.t3,1);
+      get("bar1").style.width=(100*r.t1/max)+"%";
+      get("bar3").style.width=(100*r.t3/max)+"%";
+      lastShareText=[
+        `[가전 1등급 vs 3등급 10년 전기세 계산] 연 절감 ${won(r.saving)} · 회수기간 ${r.payback}`,
+        `10년 총비용: 1등급 ${won(r.t1)} vs 3등급 ${won(r.t3)} (10년 순절감 ${won(r.net)})`,
+        `무료 계산기: https://hwankatarinabluu.github.io/appliance-energy-2026/`
+      ].join("\n");
+    }
+    function showToast(msg){
+      const t=get("toast");
+      t.textContent=msg;
+      t.style.display="block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer=setTimeout(()=>{t.style.display="none";},2400);
+    }
+    get("shareBtn").addEventListener("click",async()=>{
+      if(!lastShareText) render();
+      try{
+        await navigator.clipboard.writeText(lastShareText);
+        showToast("복사 완료! 카톡·스레드에 붙여넣기 하세요");
+      }catch{
+        const ta=document.createElement("textarea");
+        ta.value=lastShareText;
+        ta.style.position="fixed";ta.style.opacity="0";
+        document.body.appendChild(ta);ta.select();
+        try{document.execCommand("copy");showToast("복사 완료! 카톡·스레드에 붙여넣기 하세요");}
+        catch{alert(lastShareText);}
+        document.body.removeChild(ta);
+      }
+    });
+    form.addEventListener("submit",e=>{e.preventDefault();render();});
+    form.addEventListener("input",render);
+    get("reset").addEventListener("click",()=>{form.reset();render();});
+    render();
+  </script>
+</body>
+</html>
